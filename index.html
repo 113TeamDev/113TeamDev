@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="113TeamDev - Outils gratuits de sécurité en ligne pour détecter les arnaques, phishing et liens suspects">
+<title>113TeamDev - Outils de Sécurité Gratuits</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%);
+  color: #eee;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+  border-bottom: 3px solid #1a73e8;
+}
+
+.logo {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #1a73e8 0%, #4fc3f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-size: 20px;
+  color: #999;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 16px;
+  color: #bbb;
+  line-height: 1.8;
+}
+
+/* Navigation */
+nav {
+  background: #0b0b0b;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #222;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  color: #1a73e8;
+  background: #1a1a1a;
+}
+
+/* Sections */
+section {
+  padding: 60px 20px;
+}
+
+h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff 0%, #999 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.project-card {
+  background: linear-gradient(135deg, #0b0b0b 0%, #1a1a2e 100%);
+  border: 2px solid #222;
+  border-radius: 15px;
+  padding: 30px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(26, 115, 232, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.project-card:hover::before {
+  left: 100%;
+}
+
+.project-card:hover {
+  border-color: #1a73e8;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(26, 115, 232, 0.3);
+}
+
+.project-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.project-card h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.project-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  background: #1a73e8;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.project-description {
+  color: #bbb;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.features {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.features li {
+  padding: 8px 0;
+  color: #999;
+  font-size: 14px;
+}
+
+.features li::before {
+  content: '✓';
+  color: #4caf50;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.project-link {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.project-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(26, 115, 232, 0.5);
+}
+
+/* Stats Section */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.stat-card {
+  background: #0b0b0b;
+  border: 2px solid #222;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  border-color: #1a73e8;
+  transform: scale(1.05);
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: #1a73e8;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  color: #999;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* About Section */
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #0b0b0b;
+  border: 2px solid #222;
+  border-radius: 15px;
+  padding: 40px;
+}
+
+.about-content p {
+  color: #bbb;
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.mission {
+  background: linear-gradient(135deg, #1a1a2e 0%, #0b0b0b 100%);
+  border-left: 4px solid #1a73e8;
+  padding: 20px;
+  margin: 30px 0;
+  border-radius: 8px;
+}
+
+.mission h3 {
+  color: #1a73e8;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+/* Contact Section */
+.contact-info {
+  text-align: center;
+  background: #0b0b0b;
+  border: 2px solid #222;
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-info p {
+  color: #bbb;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 8px;
+  color: #eee;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.social-link:hover {
+  border-color: #1a73e8;
+  background: #1a73e820;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  background: #0b0b0b;
+  border-top: 2px solid #222;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #999;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #1a73e8;
+}
+
+.copyright {
+  color: #666;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .logo {
+    font-size: 42px;
+  }
+  
+  h2 {
+    font-size: 32px;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .social-links {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1 class="logo">113TeamDev</h1>
+    <p class="tagline">🛡️ Outils Gratuits de Sécurité en Ligne</p>
+    <p class="hero-description">
+      Protégez-vous contre les arnaques, le phishing et les liens suspects avec nos outils gratuits, 
+      simples et accessibles à tous. Pas d'inscription, pas de publicité, juste de la sécurité.
+    </p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#accueil">🏠 Accueil</a></li>
+    <li><a href="#projets">🚀 Nos Outils</a></li>
+    <li><a href="#apropos">ℹ️ À Propos</a></li>
+    <li><a href="#contact">📧 Contact</a></li>
+  </ul>
+</nav>
+
+<section id="accueil">
+  <div class="container">
+    <h2>🎯 Notre Mission</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Outils Gratuits</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Open Source</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">0€</div>
+        <div class="stat-label">Toujours Gratuit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Disponible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="container">
+    <h2>🚀 Nos Outils de Sécurité</h2>
+    
+    <div class="projects-grid">
+      
+      <!-- Projet 1: MessageVérif -->
+      <div class="project-card">
+        <div class="project-icon">🛡️</div>
+        <span class="project-tag">Nouveau</span>
+        <h3>MessageVérif</h3>
+        <p class="project-description">
+          Détecteur intelligent de faux messages et arnaques. Analysez vos SMS, emails et messages 
+          suspects en quelques secondes. Parfait pour protéger les seniors et débutants.
+        </p>
+        <ul class="features">
+          <li>Détection automatique d'arnaques</li>
+          <li>Analyse des mots-clés suspects</li>
+          <li>Lecture vocale des résultats</li>
+          <li>Exemples d'arnaques courantes</li>
+          <li>Score de risque en temps réel</li>
+          <li>100% gratuit et sans pub</li>
+        </ul>
+        <a href="https://113teamdev.github.io/113MsgVerif/" class="project-link" target="_blank">
+          🔍 Analyser un message →
+        </a>
+      </div>
+
+      <!-- Projet 2: VérifLien -->
+      <div class="project-card">
+        <div class="project-icon">🔗</div>
+        <span class="project-tag">Populaire</span>
+        <h3>VérifLien</h3>
+        <p class="project-description">
+          Vérificateur de liens suspects et URLs de phishing. Collez n'importe quel lien et 
+          obtenez instantanément une analyse de sécurité complète.
+        </p>
+        <ul class="features">
+          <li>Analyse heuristique avancée</li>
+          <li>Détection de phishing et malware</li>
+          <li>Vérification HTTPS et certificats</li>
+          <li>Analyse des domaines suspects</li>
+          <li>Score de fiabilité détaillé</li>
+          <li>Interface simple et rapide</li>
+        </ul>
+        <a href="https://113teamdev.github.io/113verif/" class="project-link" target="_blank">
+          🔍 Vérifier un lien →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="container">
+    <h2>ℹ️ À Propos de 113TeamDev</h2>
+    <div class="about-content">
+      <p>
+        <strong>113TeamDev</strong> est une initiative de développement d'outils de sécurité gratuits 
+        et accessibles à tous. Notre objectif est de protéger les utilisateurs contre les arnaques en ligne, 
+        le phishing et les tentatives de fraude.
+      </p>
+      
+      <div class="mission">
+        <h3>🎯 Notre Mission</h3>
+        <p>
+          Nous croyons que la cybersécurité doit être accessible à tous, sans exception. C'est pourquoi 
+          nous développons des outils simples, gratuits et efficaces que tout le monde peut utiliser, 
+          quel que soit son niveau technique.
+        </p>
+      </div>
+
+      <p>
+        <strong>Pourquoi nous faire confiance ?</strong>
+      </p>
+      <ul class="features">
+        <li>🔓 100% Open Source - Code transparent et vérifiable</li>
+        <li>🆓 Totalement Gratuit - Aucun frais caché, jamais</li>
+        <li>🚫 Zéro Publicité - Pas de tracking, pas de cookies tiers</li>
+        <li>🔒 Respect de la Vie Privée - Vos données restent privées</li>
+        <li>⚡ Analyse Locale - Aucune donnée envoyée à un serveur</li>
+        <li>🌍 Accessible - Conçu pour tous les niveaux</li>
+      </ul>
+
+      <p>
+        Nos outils utilisent des algorithmes heuristiques qui analysent les patterns typiques des arnaques 
+        sans jamais envoyer vos données à un serveur externe. Tout est traité localement dans votre navigateur.
+      </p>
+
+      <p>
+        <strong>Projet en développement continu</strong> - Nous ajoutons régulièrement de nouveaux outils 
+        et améliorons les existants en fonction des retours de la communauté.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>📧 Nous Contacter</h2>
+    <div class="contact-info">
+      <p>
+        Vous avez une suggestion ? Un bug à signaler ? Une idée de nouvel outil ?
+      </p>
+      <p>
+        <strong>N'hésitez pas à nous contacter !</strong>
+      </p>
+      
+      <div class="social-links">
+        <a href="https://github.com/113TeamDev" class="social-link" target="_blank">
+          <span>💻</span>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <p style="margin-top: 30px; color: #666; font-size: 14px;">
+        Vous pouvez aussi signaler des problèmes directement sur nos repositories GitHub 
+        ou proposer des améliorations via des Pull Requests.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Nos Outils</a>
+      <a href="#apropos">À Propos</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/113TeamDev" target="_blank">GitHub</a>
+    </div>
+    <div class="copyright">
+      <p>© 2024 113TeamDev - Tous droits réservés</p>
+      <p style="margin-top: 10px; font-size: 12px;">
+        Outils gratuits et open source pour la sécurité en ligne
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
